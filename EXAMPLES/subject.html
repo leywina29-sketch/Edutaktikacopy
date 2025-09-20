@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Curriculum | Eduktaktika</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sky-blue: #CBDDE9;
+            --sage-green: #C2CB96;
+            --peach: #F5BDA8;
+            --forest-green: #3F4D34;
+            --sun-yellow: #EECB75;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Marker Felt', 'Arial Rounded MT Bold', sans-serif;
+        }
+        
+        body {
+            background-color: var(--sky-blue);
+            color: var(--forest-green);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .math-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .math-header h1 {
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 10px;
+        }
+        
+        .math-header:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background-color: var(--peach);
+            margin: 20px auto;
+        }
+        
+        /* Quarter Sections */
+        .quarter-section {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quarter-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background-color: var(--sun-yellow);
+        }
+        
+        .quarter-title {
+            font-size: 1.8rem;
+            color: var(--forest-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .quarter-title i {
+            margin-right: 15px;
+            color: var(--peach);
+        }
+        
+        /* Lesson Cards */
+        .lesson-card {
+            background-color: var(--sky-blue);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            border-left: 5px solid var(--sage-green);
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .lesson-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--forest-green);
+            display: flex;
+            align-items: center;
+        }
+        
+        .lesson-title i {
+            margin-right: 10px;
+            color: var(--peach);
+        }
+        
+        .lesson-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .topic-badge {
+            background-color: var(--sage-green);
+            color: var(--forest-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        /* Lecture List */
+        .lecture-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .lecture-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid var(--peach);
+        }
+        
+        .lecture-item:hover {
+            background-color: var(--peach);
+            transform: scale(1.05);
+        }
+        
+        .lecture-number {
+            font-weight: bold;
+            color: var(--forest-green);
+            margin-bottom: 5px;
+        }
+        
+        /* Progress Tracker */
+        .progress-container {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .progress-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--forest-green);
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: var(--sky-blue);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 30%;
+            background-color: var(--sun-yellow);
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .lecture-list {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .quarter-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="math-header">
+            <h1>Mathematics Curriculum</h1>
+            <p>Interactive learning journey through essential math concepts</p>
+        </div>
+        
+        <!-- Quarter 1 -->
+        <div class="quarter-section">
+            <div class="quarter-title">
+                <i class="fas fa-calendar-alt"></i>
+                <h2>Quarter 1</h2>
+            </div>
+            
+            <div class="lesson-card">
+                <div class="lesson-title">
+                    <i class="fas fa-clock"></i>
+                    <h3>Lesson 1: 12- and 24-hour Time</h3>
+                </div>
+                <p>Master time-telling skills with interactive clock activities</p>
+                
+                <div class="lesson-topics">
+                    <span class="topic-badge">Measurement</span>
+                    <span class="topic-badge">Geometry</span>
+                    <span class="topic-badge">Number Sense</span>
+                </div>
+            </div>
+            
+            <div class="lesson-card">
+                <div class="lesson-title">
+                    <i class="fas fa-shapes"></i>
+                    <h3>Measurement and Geometry</h3>
+                </div>
+                <p>Explore shapes, sizes, and spatial relationships</p>
+            </div>
+            
+            <div class="lesson-card">
+                <div class="lesson-title">
+                    <i class="fas fa-superscript"></i>
+                    <h3>Number and Algebra</h3>
+                </div>
+                <p>Build foundational number skills and algebraic thinking</p>
+            </div>
+        </div>
+        
+        <!-- Quarter 2 -->
+        <div class="quarter-section">
+            <div class="quarter-title">
+                <i class="fas fa-calendar-alt"></i>
+                <h2>Quarter 2: Multiplying and Dividing Fractions</h2>
+            </div>
+            
+            <p>Interactive journey through fraction operations with 365 engaging lectures</p>
+            
+            <div class="lecture-list">
+                <!-- Generating first 30 lectures for display -->
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 1</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 2</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 3</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 4</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 5</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 6</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 7</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 8</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 9</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="lecture-item">
+                    <div class="lecture-number">Lecture 10</div>
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <!-- More lectures would continue here -->
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-title">Your Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="progress-stats">
+                    <span>12% Complete</span>
+                    <span>44/365 Lectures</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

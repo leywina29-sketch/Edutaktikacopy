@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List - Little Learners Academy</title>
+    <style>
+        :root {
+            --primary-color: #3F4D34;
+            --secondary-color: #C2CB96;
+            --accent-color: #EECB75;
+            --text-color: #333333;
+            --light-bg: #F5F5F5;
+            --border-color: #E0E0E0;
+            --enrolled-color: #4CAF50;
+            --pending-color: #FFC107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: white;
+        }
+        
+        .stats-section {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: white;
+        }
+        
+        .stat-card {
+            flex: 1;
+            background-color: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .stat-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .stat-card p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .student-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .student-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .student-table tr:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+        
+        .status-enrolled {
+            background-color: var(--enrolled-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .footer {
+            padding: 30px 20px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .footer-section {
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-section ul li a:hover {
+            text-decoration: underline;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .policy-links {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .policy-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-section {
+                flex-direction: column;
+            }
+            
+            .student-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>STUDENT LIST</h1>
+        
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p>50</p>
+            </div>
+            <div class="stat-card">
+                <h3>More</h3>
+                <p>25</p>
+            </div>
+            <div class="stat-card">
+                <h3>&nbsp;</h3>
+                <p>8</p>
+            </div>
+        </div>
+        
+        <h2 style="padding: 20px; background-color: white; border-bottom: 1px solid var(--border-color);">All Students</h2>
+        
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Student Number</th>
+                    <th>Student Name</th>
+                    <th>Gender</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>01</td>
+                    <td>Jane Cooper</td>
+                    <td>Female</td>
+                    <td>jane@microsoft.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td>Royal Miles</td>
+                    <td>Male</td>
+                    <td>floyd@yahoo.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>03</td>
+                    <td>Ronald Richards</td>
+                    <td>Male</td>
+                    <td>ronald@adobe.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>04</td>
+                    <td>Marvin McKinney</td>
+                    <td>Male</td>
+                    <td>marvin.gtkeska.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>05</td>
+                    <td>Jerome Bell</td>
+                    <td>Male</td>
+                    <td>jerome@google.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>06</td>
+                    <td>Kathryn Murphy</td>
+                    <td>Female</td>
+                    <td>kathryn@microsoft.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>07</td>
+                    <td>Jacob Jones</td>
+                    <td>Male</td>
+                    <td>jacobi@yahoo.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>08</td>
+                    <td>Kristin Watson</td>
+                    <td>Female</td>
+                    <td>kristin@facebook.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>09</td>
+                    <td>Jacob Jones</td>
+                    <td>Male</td>
+                    <td>jacobi@yahoo.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Kristin Watson</td>
+                    <td>Female</td>
+                    <td>kristin@facebook.com</td>
+                    <td><span class="status-enrolled">Enrolled</span></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="footer">
+            <div class="footer-section">
+                <p>We believe in the power of play to foster creativity, problem-solving skills, and imagination.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <input type="checkbox" id="email">
+                        <label for="email">hello@littlelearners.com</label>
+                    </div>
+                    <div class="contact-item">
+                        <input type="checkbox" id="phone">
+                        <label for="phone">+91 91813 23 2309</label>
+                    </div>
+                    <div class="contact-item">
+                        <input type="checkbox" id="location">
+                        <label for="location">Somewhere in the World</label>
+                    </div>
+                </div>
+                
+                <div class="policy-links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Our Vision</a></li>
+                        <li><a href="#">Awards and Recognitions</a></li>
+                        <li><a href="#">History</a></li>
+                        <li><a href="#">Teachers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Accidents</h3>
+                    <ul>
+                        <li><a href="#">Special Features</a></li>
+                        <li><a href="#">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="#">Information</a></li>
+                        <li><a href="#">Map & Direction</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                Copyright © (2023) Little Learners Academy. All rights reserved.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

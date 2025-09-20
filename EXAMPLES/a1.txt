@@ -1,0 +1,61 @@
+// Open modal for adding new student
+function openAddModal() {
+    modalTitle.textContent = 'Add New Student';
+    studentForm.reset();
+    document.getElementById('studentId').value = '';
+    studentModal.style.display = 'flex';
+}
+
+// Handle form submission
+function handleFormSubmit(e) {
+    e.preventDefault();
+    
+    const id = document.getElementById('studentId').value;
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const age = document.getElementById('age').value;
+    const grade = document.getElementById('grade').value;
+    const major = document.getElementById('major').value;
+    
+    const studentData = { 
+        name: name,
+        email: email,
+        age: age,
+        grade: grade,
+        major: major 
+    };
+    
+    const method = id ? 'PUT' : 'POST';
+    const url = id ? `${apiUrl}/${id}` : apiUrl;
+    
+    fetch(url, {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(studentData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.message) {
+            // Close modal and refresh table
+            studentModal.style.display = 'none';
+            const search = searchInput.value;
+            const field = filterField.value;
+            fetchStudents(currentPage, search, field);
+            
+            // Show success message
+            alert(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error saving student data');
+    });
+}
+
+// Event listeners
+addStudentBtn.addEventListener('click', openAddModal);
+studentForm.addEventListener('submit', handleFormSubmit);
+closeModalBtn.addEventListener('click', () => studentModal.style.display = 'none');
+cancelBtn.addEventListener('click', () => studentModal.style.display = 'none');

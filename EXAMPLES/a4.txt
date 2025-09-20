@@ -1,0 +1,65 @@
+function addStudent() {
+    $conn = getDBConnection();
+    $data = json_decode(file_get_contents("php://input"), true);
+    
+    // Validate and sanitize input
+    $name = $conn->real_escape_string($data['name']);
+    $email = $conn->real_escape_string($data['email']);
+    $age = (int)$data['age'];
+    $grade = $conn->real_escape_string($data['grade']);
+    $major = $conn->real_escape_string($data['major']);
+    
+    // Validate required fields
+    if (empty($name) || empty($email) || empty($grade) || empty($major)) {
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(array("message" => "All fields are required."));
+        return;
+    }
+    
+    // Validate age range
+    if ($age < 16 || $age > 30) {
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(array("message" => "Age must be between 16 and 30."));
+        return;
+    }
+    
+    // Validate email format
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(array("message" => "Invalid email format."));
+        return;
+    }
+    
+    // Check if email already exists
+    $checkEmail = $conn->query("SELECT id FROM students WHERE email = '$email'");
+    if ($checkEmail->num_rows > 0) {
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(array("message" => "Email already exists."));
+        return;
+    }
+    
+    // Insert into database
+    $sql = "INSERT INTO students (name, email, age, grade, major) VALUES ('$name', '$email', $age, '$grade', '$major')";
+    
+    if ($conn->query($sql)) {
+        $id = $conn->insert_id;
+        header("HTTP/1.1 201 Created");
+        echo json_encode(array(
+            "message" => "Student added successfully.", 
+            "id" => $id,
+            "student" => array(
+                "id" => $id,
+                "name" => $name,
+                "email" => $email,
+                "age" => $age,
+                "grade" => $grade,
+                "major" => $major
+            )
+        ));
+    } else {
+        header("HTTP/1.1 500 Internal Server Error");
+        echo json_encode(array("message" => "Error: " . $conn->error));
+    }
+    
+    $conn->close();
+}
